@@ -451,7 +451,7 @@ input[type=file] { display:none; }
   <div class="qrbox">
     <h2>📲 PODZIEL SIĘ WRAPPED</h2>
     <p class="small">Wklej publiczny adres swojej strony:</p>
-    <input id="siteUrl" type="url" placeholder="https://twoja-strona.pl">
+    <input id="siteUrl" type="url" value="https://5fz7pztzd2-create.github.io/urodziny/" placeholder="https://twoja-strona.pl">
     <button onclick="generateQR()">GENERUJ KOD QR</button>
     <div id="qrResult"></div>
     <p class="small">Kod QR zadziała po opublikowaniu strony w internecie.</p>
@@ -565,6 +565,8 @@ document.addEventListener('keydown',event => {
   if(event.key === 'ArrowRight') nextSlide();
   if(event.key === 'ArrowLeft') previousSlide();
 });
+
+generateQR();
 </script>
 
 </body>
