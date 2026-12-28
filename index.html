@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamil Wrapped 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+:root {
+  --black:#101010;
+  --white:#fff;
+  --green:#b7ff36;
+  --pink:#ff5bbd;
+  --purple:#8e63ff;
+  --orange:#ff8b38;
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-snap-type:y mandatory;
+}
+
+body {
+  margin:0;
+  background:var(--black);
+  color:white;
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+.progress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:5px;
+  width:0%;
+  background:var(--green);
+  z-index:100;
+}
+
+.slide {
+  min-height:100svh;
+  width:100%;
+  padding:55px 25px 85px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  scroll-snap-align:start;
+  isolation:isolate;
+}
+
+.slide::before,
+.slide::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:rgba(255,255,255,.13);
+  filter:blur(3px);
+  animation:float 7s ease-in-out infinite alternate;
+}
+
+.slide::before { top:-80px; right:-70px; }
+.slide::after { bottom:-90px; left:-80px; animation-delay:-3s; }
+
+@keyframes float {
+  from { transform:translate(0,0) rotate(0) scale(.9); }
+  to { transform:translate(-20px,35px) rotate(40deg) scale(1.2); }
+}
+
+h1,h2,p { margin:10px 0; }
+
+h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(35px,9vw,66px);
+  line-height:1;
+  letter-spacing:-2px;
+  font-weight:700;
+}
+
+h2 {
+  font-size:clamp(24px,6vw,36px);
+  line-height:1.1;
+}
+
+p {
+  font-size:16px;
+  line-height:1.5;
+  max-width:540px;
+}
+
+.eyebrow {
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:22px;
+}
+
+.big {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(65px,18vw,125px);
+  line-height:.95;
+  font-weight:800;
+  letter-spacing:-6px;
+}
+
+.green { background:var(--green); color:#111; }
+.purple { background:var(--purple); }
+.pink { background:var(--pink); color:#171017; }
+.orange { background:var(--orange); color:#17100a; }
+.dark { background:#151515; }
+.blue { background:#426cff; }
+.lime { background:#d4ff55; color:#111; }
+
+.pill {
+  display:inline-block;
+  padding:10px 18px;
+  border:1px solid currentColor;
+  border-radius:40px;
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin:8px;
+}
+
+.sticker {
+  font-size:clamp(55px,15vw,95px);
+  margin:20px;
+  display:inline-block;
+  animation:bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-13px) rotate(5deg); }
+}
+
+.stat {
+  font-size:clamp(75px,20vw,120px);
+  font-weight:800;
+  line-height:1;
+  font-family:'Space Grotesk',sans-serif;
+}
+
+.quote {
+  font-size:clamp(22px,6vw,37px);
+  font-weight:800;
+  line-height:1.2;
+  max-width:700px;
+}
+
+.gallery {
+  width:min(100%,650px);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:20px auto;
+}
+
+.gallery img,
+.award-photo img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:16px;
+  animation:photoIn .7s ease both;
+}
+
+.award-photo img {
+  max-width:320px;
+  height:220px;
+  margin-top:15px;
+}
+
+@keyframes photoIn {
+  from { opacity:0; transform:scale(.75) rotate(-4deg); }
+  to { opacity:1; transform:scale(1) rotate(0); }
+}
+
+.upload {
+  display:inline-block;
+  padding:13px 18px;
+  margin:10px;
+  border:2px dashed currentColor;
+  border-radius:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+input[type=file] { display:none; }
+
+.award {
+  width:min(100%,600px);
+  padding:25px 15px;
+  border:2px solid rgba(255,255,255,.5);
+  border-radius:25px;
+  background:rgba(0,0,0,.1);
+  animation:awardEnter .8s ease both;
+}
+
+@keyframes awardEnter {
+  from { opacity:0; transform:translateY(30px) scale(.9); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
+.medal {
+  font-size:95px;
+  display:inline-block;
+  animation:medal 2s ease-in-out infinite;
+}
+
+@keyframes medal {
+  0%,100% { transform:rotate(-8deg) translateY(0); }
+  50% { transform:rotate(8deg) translateY(-12px); }
+}
+
+.nav {
+  position:fixed;
+  z-index:90;
+  bottom:15px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  pointer-events:none;
+}
+
+.nav button {
+  pointer-events:auto;
+  border:0;
+  background:white;
+  color:#111;
+  padding:12px 19px;
+  border-radius:30px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 4px 20px #0004;
+}
+
+.nav button:active { transform:scale(.94); }
+
+.qrbox {
+  background:white;
+  color:#111;
+  padding:20px;
+  border-radius:20px;
+  margin-top:20px;
+  width:min(100%,350px);
+}
+
+.qrbox img {
+  width:180px;
+  height:180px;
+  object-fit:contain;
+  margin:12px auto;
+}
+
+.qrbox input {
+  width:100%;
+  padding:12px;
+  border:1px solid #aaa;
+  border-radius:8px;
+  font-size:14px;
+}
+
+.qrbox button {
+  margin-top:10px;
+  padding:12px 18px;
+  border:0;
+  background:#111;
+  color:white;
+  border-radius:30px;
+  font-weight:800;
+}
+
+.small {
+  font-size:12px;
+  opacity:.75;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:500px) {
+  .slide { padding:45px 20px 85px; }
+  .gallery img { height:145px; }
+  .award-photo img { height:180px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- 01 INTRO -->
+<section class="slide green">
+  <div class="eyebrow">Your personal year recap</div>
+  <div class="sticker">🎧</div>
+  <h1>KAMIL<br>WRAPPED<br>2026</h1>
+  <p>The Unfiltered Edition</p>
+  <span class="pill">24 lata na karku</span>
+  <p>Rok, którego nie da się opisać. Ale spróbujemy.</p>
+</section>
+
+<!-- 02 WYDARZENIA -->
+<section class="slide purple">
+  <div class="eyebrow">Twój rok w skrócie</div>
+  <h1>CO SIĘ<br>ODJ*****?</h1>
+  <div class="sticker">🫠</div>
+  <h2>Znajomi. Wyjazdy. Praca.</h2>
+  <p>Trzy składniki, z których powstał ten emocjonalny koktajl.</p>
+  <span class="pill">Chaos level: expert</span>
+</section>
+
+<!-- 03 SUKCES -->
+<section class="slide pink">
+  <div class="eyebrow">Największe osiągnięcie</div>
+  <div class="stat">01</div>
+  <h1>PRZEŻYĆ.</h1>
+  <div class="sticker">🏆</div>
+  <h2>I to bez instrukcji obsługi.</h2>
+  <p>Nie każdy bohater nosi pelerynę. Niektórzy po prostu dotrwali do grudnia.</p>
+</section>
+
+<!-- 04 PORAŻKI -->
+<section class="slide dark">
+  <div class="eyebrow">Raport porażek</div>
+  <div class="sticker">🤐</div>
+  <h1>LEPIEJ<br>NIE<br>WSPOMINAĆ.</h1>
+  <p>Niektóre rzeczy powinny zostać w 2026.</p>
+  <span class="pill">Temat zamknięty</span>
+</section>
+
+<!-- 05 CYTAT -->
+<section class="slide orange">
+  <div class="eyebrow">Cytat roku</div>
+  <div class="sticker">🎤</div>
+  <p class="quote">„Ludzie dziś tylko z aktami zgonu a to dopiero na wielkanoc chrystusa ukrzyżowali 28-12-2026”</p>
+  <span class="pill">Literatura współczesna</span>
+</section>
+
+<!-- 06 GALERIA -->
+<section class="slide blue">
+  <div class="eyebrow">Archiwum wspomnień</div>
+  <h1>THE<br>PHOTO DUMP</h1>
+  <p>Najlepsze momenty roku. Dodaj swoje zdjęcia.</p>
+
+  <label class="upload">
+    📸 Dodaj zdjęcia
+    <input type="file" accept="image/*" multiple onchange="addGalleryPhotos(this)">
+  </label>
+
+  <div class="gallery" id="gallery"></div>
+  <p class="small">Zdjęcia są podglądane lokalnie w tej przeglądarce.</p>
+</section>
+
+<!-- 07 PODSUMOWANIE -->
+<section class="slide lime">
+  <div class="eyebrow">Koniec sezonu</div>
+  <div class="sticker">🥂</div>
+  <h1>2026<br>ZA NAMI.</h1>
+  <h2>Nie pytaj jak.</h2>
+  <p>Ważne, że jesteśmy. Resztę przemilczmy.</p>
+  <span class="pill">See you in 2027</span>
+</section>
+
+<!-- 08 NAGRODA MARTYNA I MIŁOSZ -->
+<section class="slide purple">
+  <div class="eyebrow">The friend awards · 01</div>
+  <div class="award">
+    <div class="medal">🏆</div>
+    <h2>NAJLEPSZA PARA</h2>
+    <h1>Martyna<br>& Miłosz</h1>
+    <p>Za wspólne występowanie w kategorii: para roku.</p>
+    <label class="upload">
+      📸 Dodaj zdjęcie
+      <input type="file" accept="image/*" onchange="addAwardPhoto(this,'photo1')">
+    </label>
+    <div class="award-photo" id="photo1"></div>
+  </div>
+</section>
+
+<!-- 09 NAGRODA AGNIESZKA -->
+<section class="slide pink">
+  <div class="eyebrow">The friend awards · 02</div>
+  <div class="award">
+    <div class="medal">🥇</div>
+    <h2>DLA TEJ, CO MUSI Z NAMI WYTRZYMAĆ</h2>
+    <h1>AGNIESZKA</h1>
+    <p>Za cierpliwość, której nie da się kupić. Nawet na promocji.</p>
+    <label class="upload">
+      📸 Dodaj zdjęcie
+      <input type="file" accept="image/*" onchange="addAwardPhoto(this,'photo2')">
+    </label>
+    <div class="award-photo" id="photo2"></div>
+  </div>
+</section>
+
+<!-- 10 NAGRODA EMILKA -->
+<section class="slide orange">
+  <div class="eyebrow">The friend awards · 03</div>
+  <div class="award">
+    <div class="medal">🐟</div>
+    <h2>MISTRZ KARPia I ŚLEDZIA</h2>
+    <h1>EMILKA</h1>
+    <p>Za osiągnięcia w dziedzinie rybnej. Konkurencja nie miała szans.</p>
+    <label class="upload">
+      📸 Dodaj zdjęcie
+      <input type="file" accept="image/*" onchange="addAwardPhoto(this,'photo3')">
+    </label>
+    <div class="award-photo" id="photo3"></div>
+  </div>
+</section>
+
+<!-- 11 ZAKOŃCZENIE I QR -->
+<section class="slide green">
+  <div class="eyebrow">End of transmission</div>
+  <div class="sticker">💚</div>
+  <h1>TO BYŁ<br>KAMIL<br>WRAPPED.</h1>
+  <h2>Dziękuję za uwagę.</h2>
+  <p>Do zobaczenia w kolejnym sezonie. Oby był spokojniejszy. (Nie będzie.)</p>
+
+  <div class="qrbox">
+    <h2>📲 PODZIEL SIĘ WRAPPED</h2>
+    <p class="small">Wklej publiczny adres swojej strony:</p>
+    <input id="siteUrl" type="url" placeholder="https://twoja-strona.pl">
+    <button onclick="generateQR()">GENERUJ KOD QR</button>
+    <div id="qrResult"></div>
+    <p class="small">Kod QR zadziała po opublikowaniu strony w internecie.</p>
+  </div>
+</section>
+
+<div class="nav">
+  <button onclick="previousSlide()">← Wstecz</button>
+  <button onclick="nextSlide()">Dalej →</button>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let currentSlide = 0;
+
+function goToSlide(index) {
+  currentSlide = Math.max(0,Math.min(index,slides.length-1));
+  slides[currentSlide].scrollIntoView({behavior:'smooth'});
+}
+
+function nextSlide() {
+  goToSlide(currentSlide+1);
+}
+
+function previousSlide() {
+  goToSlide(currentSlide-1);
+}
+
+const slideObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      currentSlide = slides.indexOf(entry.target);
+      entry.target.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+  });
+},{threshold:.55});
+
+slides.forEach(slide => slideObserver.observe(slide));
+
+window.addEventListener('scroll',() => {
+  const maxScroll = document.documentElement.scrollHeight-window.innerHeight;
+  const percent = maxScroll > 0 ? window.scrollY/maxScroll*100 : 0;
+  document.getElementById('progress').style.width=percent+'%';
+});
+
+function addGalleryPhotos(input) {
+  const gallery = document.getElementById('gallery');
+
+  [...input.files].forEach(file => {
+    if(!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+
+    reader.onload = event => {
+      const img = document.createElement('img');
+      img.src = event.target.result;
+      img.alt = 'Zdjęcie z galerii Kamil Wrapped';
+      gallery.appendChild(img);
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+function addAwardPhoto(input,id) {
+  const file = input.files[0];
+  if(!file || !file.type.startsWith('image/')) return;
+
+  const reader = new FileReader();
+  reader.onload = event => {
+    const container = document.getElementById(id);
+    container.innerHTML = '';
+
+    const img = document.createElement('img');
+    img.src = event.target.result;
+    img.alt = 'Zdjęcie nagrody';
+    container.appendChild(img);
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function generateQR() {
+  const url = document.getElementById('siteUrl').value.trim();
+  const result = document.getElementById('qrResult');
+
+  try {
+    const parsed = new URL(url);
+    if(!['http:','https:'].includes(parsed.protocol)) throw new Error();
+
+    const img = document.createElement('img');
+    img.alt = 'Kod QR do Kamil Wrapped';
+    img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(url);
+
+    result.innerHTML = '';
+    result.appendChild(img);
+
+    const link = document.createElement('a');
+    link.href = img.src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Otwórz kod QR';
+    link.style.display = 'block';
+    link.style.color = '#111';
+    result.appendChild(link);
+  } catch(e) {
+    result.textContent = 'Wklej poprawny adres strony zaczynający się od https://';
+  }
+}
+
+document.addEventListener('keydown',event => {
+  if(event.key === 'ArrowRight') nextSlide();
+  if(event.key === 'ArrowLeft') previousSlide();
+});
+</script>
+
+</body>
+</html>
