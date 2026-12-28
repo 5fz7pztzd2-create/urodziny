@@ -14,6 +14,7 @@
   --pink:#ff5bbd;
   --purple:#8e63ff;
   --orange:#ff8b38;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 
 * { box-sizing:border-box; }
@@ -31,14 +32,26 @@ body {
   overflow-x:hidden;
 }
 
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:200;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  opacity:.12;
+  mix-blend-mode:soft-light;
+}
+
 .progress {
   position:fixed;
   top:0;
   left:0;
-  height:5px;
+  height:4px;
   width:0%;
   background:var(--green);
   z-index:100;
+  box-shadow:0 0 18px var(--green);
 }
 
 .slide {
@@ -54,6 +67,7 @@ body {
   overflow:hidden;
   scroll-snap-align:start;
   isolation:isolate;
+  background:var(--slide-bg,var(--black));
 }
 
 .slide::before,
@@ -61,29 +75,60 @@ body {
   content:"";
   position:absolute;
   z-index:-1;
-  width:220px;
-  height:220px;
+  width:clamp(220px,45vw,520px);
+  height:clamp(220px,45vw,520px);
   border-radius:50%;
-  background:rgba(255,255,255,.13);
-  filter:blur(3px);
-  animation:float 7s ease-in-out infinite alternate;
+  background:rgba(255,255,255,.16);
+  filter:blur(2px);
+  animation:blobDrift 9s ease-in-out infinite alternate;
 }
 
-.slide::before { top:-80px; right:-70px; }
-.slide::after { bottom:-90px; left:-80px; animation-delay:-3s; }
+.slide::before {
+  top:-18%;
+  right:-16%;
+  border-radius:42% 58% 68% 32% / 55% 34% 66% 45%;
+}
 
-@keyframes float {
-  from { transform:translate(0,0) rotate(0) scale(.9); }
-  to { transform:translate(-20px,35px) rotate(40deg) scale(1.2); }
+.slide::after {
+  bottom:-25%;
+  left:-18%;
+  animation-delay:-4s;
+  border-radius:58% 42% 31% 69% / 43% 62% 38% 57%;
+}
+
+.slide > * {
+  position:relative;
+  z-index:2;
+}
+
+.slide.is-active > * {
+  animation:revealIn .85s var(--ease) both;
+}
+
+.slide.is-active > *:nth-child(2) { animation-delay:.08s; }
+.slide.is-active > *:nth-child(3) { animation-delay:.16s; }
+.slide.is-active > *:nth-child(4) { animation-delay:.24s; }
+.slide.is-active > *:nth-child(5) { animation-delay:.32s; }
+.slide.is-active > *:nth-child(6) { animation-delay:.40s; }
+.slide.is-active > *:nth-child(7) { animation-delay:.48s; }
+
+@keyframes revealIn {
+  from { opacity:0; transform:translateY(36px) scale(.96); filter:blur(7px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+
+@keyframes blobDrift {
+  from { transform:translate3d(0,0,0) rotate(0) scale(.86); }
+  to { transform:translate3d(-34px,42px,0) rotate(55deg) scale(1.18); }
 }
 
 h1,h2,p { margin:10px 0; }
 
 h1 {
   font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(35px,9vw,66px);
+  font-size:clamp(42px,11vw,92px);
   line-height:1;
-  letter-spacing:-2px;
+  letter-spacing:-.055em;
   font-weight:700;
 }
 
@@ -114,13 +159,38 @@ p {
   letter-spacing:-6px;
 }
 
-.green { background:var(--green); color:#111; }
-.purple { background:var(--purple); }
-.pink { background:var(--pink); color:#171017; }
-.orange { background:var(--orange); color:#17100a; }
-.dark { background:#151515; }
-.blue { background:#426cff; }
-.lime { background:#d4ff55; color:#111; }
+.green {
+  --slide-bg:var(--green);
+  background:radial-gradient(circle at 20% 20%,#e3ff8d 0,transparent 28%),var(--green);
+  color:#111;
+}
+.purple {
+  --slide-bg:var(--purple);
+  background:radial-gradient(circle at 80% 15%,#bda8ff 0,transparent 30%),var(--purple);
+}
+.pink {
+  --slide-bg:var(--pink);
+  background:radial-gradient(circle at 15% 80%,#ffb9dd 0,transparent 32%),var(--pink);
+  color:#171017;
+}
+.orange {
+  --slide-bg:var(--orange);
+  background:radial-gradient(circle at 75% 25%,#ffc796 0,transparent 34%),var(--orange);
+  color:#17100a;
+}
+.dark {
+  --slide-bg:#151515;
+  background:radial-gradient(circle at 50% 10%,#3d3d3d 0,transparent 38%),#151515;
+}
+.blue {
+  --slide-bg:#426cff;
+  background:radial-gradient(circle at 70% 75%,#7fa0ff 0,transparent 34%),#426cff;
+}
+.lime {
+  --slide-bg:#d4ff55;
+  background:radial-gradient(circle at 25% 20%,#efffae 0,transparent 30%),#d4ff55;
+  color:#111;
+}
 
 .pill {
   display:inline-block;
@@ -132,14 +202,17 @@ p {
   text-transform:uppercase;
   letter-spacing:1px;
   margin:8px;
+  backdrop-filter:blur(10px);
 }
 
 .sticker {
   font-size:clamp(55px,15vw,95px);
   margin:20px;
   display:inline-block;
-  animation:bounce 2s infinite ease-in-out;
+  filter:drop-shadow(0 12px 14px rgba(0,0,0,.18));
 }
+
+.slide.is-active .sticker { animation:bounce 2.2s infinite ease-in-out; }
 
 @keyframes bounce {
   0%,100% { transform:translateY(0) rotate(-5deg); }
@@ -158,6 +231,7 @@ p {
   font-weight:800;
   line-height:1.2;
   max-width:700px;
+  text-wrap:balance;
 }
 
 .gallery {
@@ -209,6 +283,10 @@ input[type=file] { display:none; }
   animation:awardEnter .8s ease both;
 }
 
+.slide.is-active .award {
+  animation:awardEnter .9s var(--ease) both;
+}
+
 @keyframes awardEnter {
   from { opacity:0; transform:translateY(30px) scale(.9); }
   to { opacity:1; transform:translateY(0) scale(1); }
@@ -217,8 +295,9 @@ input[type=file] { display:none; }
 .medal {
   font-size:95px;
   display:inline-block;
-  animation:medal 2s ease-in-out infinite;
 }
+
+.slide.is-active .medal { animation:medal 2.2s ease-in-out infinite; }
 
 @keyframes medal {
   0%,100% { transform:rotate(-8deg) translateY(0); }
@@ -237,6 +316,19 @@ input[type=file] { display:none; }
   pointer-events:none;
 }
 
+.nav::before {
+  content:"";
+  position:absolute;
+  inset:-8px 50%;
+  transform:translateX(-50%);
+  width:220px;
+  height:58px;
+  border-radius:40px;
+  background:rgba(15,15,15,.18);
+  backdrop-filter:blur(18px);
+  z-index:-1;
+}
+
 .nav button {
   pointer-events:auto;
   border:0;
@@ -247,9 +339,27 @@ input[type=file] { display:none; }
   font-weight:800;
   cursor:pointer;
   box-shadow:0 4px 20px #0004;
+  transition:transform .2s var(--ease),background .2s ease;
 }
 
+.nav button:hover { transform:translateY(-2px); background:#f2f2f2; }
+
 .nav button:active { transform:scale(.94); }
+
+.slide-count {
+  position:absolute;
+  top:-34px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:5px 12px;
+  border-radius:20px;
+  background:rgba(15,15,15,.64);
+  color:white;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+  backdrop-filter:blur(12px);
+}
 
 .qrbox {
   background:white;
@@ -258,6 +368,7 @@ input[type=file] { display:none; }
   border-radius:20px;
   margin-top:20px;
   width:min(100%,350px);
+  box-shadow:0 22px 70px rgba(0,0,0,.28);
 }
 
 .qrbox img {
@@ -296,6 +407,11 @@ input[type=file] { display:none; }
   transition:opacity .8s ease, transform .8s ease;
 }
 
+.slide.is-active .reveal {
+  opacity:1;
+  transform:translateY(0);
+}
+
 .reveal.visible {
   opacity:1;
   transform:translateY(0);
@@ -303,8 +419,10 @@ input[type=file] { display:none; }
 
 @media(max-width:500px) {
   .slide { padding:45px 20px 85px; }
+  h1 { font-size:clamp(39px,13vw,68px); }
   .gallery img { height:145px; }
   .award-photo img { height:180px; }
+  .nav button { padding:11px 16px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -321,7 +439,7 @@ input[type=file] { display:none; }
 <div class="progress" id="progress"></div>
 
 <!-- 01 INTRO -->
-<section class="slide green">
+<section class="slide green is-active">
   <div class="eyebrow">Your personal year recap</div>
   <div class="sticker">🎧</div>
   <h1>KAMIL<br>WRAPPED<br>2026</h1>
@@ -459,16 +577,26 @@ input[type=file] { display:none; }
 </section>
 
 <div class="nav">
-  <button onclick="previousSlide()">← Wstecz</button>
-  <button onclick="nextSlide()">Dalej →</button>
+  <span class="slide-count" id="slideCount" aria-live="polite">01 / 11</span>
+  <button type="button" onclick="previousSlide()" aria-label="Poprzedni slajd">← Wstecz</button>
+  <button type="button" onclick="nextSlide()" aria-label="Następny slajd">Dalej →</button>
 </div>
 
 <script>
 const slides = [...document.querySelectorAll('.slide')];
 let currentSlide = 0;
 
+function updateNavigation() {
+  document.getElementById('slideCount').textContent =
+    `${String(currentSlide+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+}
+
 function goToSlide(index) {
   currentSlide = Math.max(0,Math.min(index,slides.length-1));
+  slides.forEach((slide,slideIndex) => {
+    slide.classList.toggle('is-active',slideIndex === currentSlide);
+  });
+  updateNavigation();
   slides[currentSlide].scrollIntoView({behavior:'smooth'});
 }
 
@@ -484,6 +612,9 @@ const slideObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if(entry.isIntersecting) {
       currentSlide = slides.indexOf(entry.target);
+      slides.forEach(slide => slide.classList.remove('is-active'));
+      entry.target.classList.add('is-active');
+      updateNavigation();
       entry.target.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     }
   });
@@ -564,8 +695,11 @@ function generateQR() {
 document.addEventListener('keydown',event => {
   if(event.key === 'ArrowRight') nextSlide();
   if(event.key === 'ArrowLeft') previousSlide();
+  if(event.key === 'Home') goToSlide(0);
+  if(event.key === 'End') goToSlide(slides.length-1);
 });
 
+updateNavigation();
 generateQR();
 </script>
 
